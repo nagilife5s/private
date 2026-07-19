@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>東京旅行 2026 タイムライン</title>
+<style>
+  :root{
+    --ink:#2C2C2B; --sub:#7D7A75; --canvas:#FFFFFF; --soft:#F9F8F7;
+    --surface:#F0EFED; --border:#E6E5E3;
+    --blue:#2783DE; --blue-soft:#E5F2FC;
+    --green:#46A171; --green-soft:#E8F1EC;
+    --orange:#D5803B; --orange-soft:#FBEBDE;
+    --pink:#DF84A8; --pink-soft:#FBE9F1;
+    --purple:#8E6FC4; --purple-soft:#F0EAF9;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Noto Sans JP','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic','Meiryo',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+    color:var(--ink); background:var(--soft);
+    line-height:1.6; padding:32px 16px 64px;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:860px;margin:0 auto}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    background:linear-gradient(135deg,#2783DE 0%,#5E9FE8 55%,#8E6FC4 100%);
+    border-radius:20px; padding:32px 28px; color:#fff;
+    position:relative; overflow:hidden;
+    box-shadow:0 8px 28px rgba(39,131,222,.22);
+  }
+  .hero::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;background:rgba(255,255,255,.12);border-radius:50%}
+  .hero::before{content:"";position:absolute;right:60px;bottom:-60px;width:120px;height:120px;background:rgba(255,255,255,.08);border-radius:50%}
+  .hero .plane{font-size:40px;margin-bottom:6px;display:block}
+  .hero h1{font-size:30px;font-weight:800;letter-spacing:.02em;position:relative;z-index:1}
+  .hero .dates{font-size:16px;font-weight:600;margin-top:8px;opacity:.95;position:relative;z-index:1}
+  .hero .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;position:relative;z-index:1}
+  .hero .chip{background:rgba(255,255,255,.20);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.28);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600}
+
+  /* ---------- ROUTE STRIP ---------- */
+  .route{display:flex;align-items:center;justify-content:center;gap:10px;background:var(--canvas);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin-top:16px;flex-wrap:wrap}
+  .route .node{text-align:center;font-weight:700;font-size:14px}
+  .route .node small{display:block;color:var(--sub);font-weight:600;font-size:11px}
+  .route .arrow{color:var(--blue);font-size:18px;font-weight:800}
+
+  /* ---------- DAY ---------- */
+  .day{margin-top:28px;border-radius:18px;overflow:hidden;background:var(--canvas);border:1px solid var(--border);box-shadow:0 1px 2px rgba(0,0,0,.05),0 6px 16px rgba(0,0,0,.03)}
+  .day-head{padding:18px 22px;color:#fff;display:flex;align-items:center;gap:14px}
+  .day-1 .day-head{background:linear-gradient(120deg,#2783DE,#5E9FE8)}
+  .day-2 .day-head{background:linear-gradient(120deg,#DF84A8,#E7A6C4)}
+  .day-3 .day-head{background:linear-gradient(120deg,#D5803B,#E7A45E)}
+  .day-head .big{font-size:34px;line-height:1}
+  .day-head .meta .tag{font-size:12px;font-weight:700;letter-spacing:.12em;opacity:.9}
+  .day-head .meta h2{font-size:20px;font-weight:800;margin-top:2px}
+  .day-head .meta p{font-size:13px;font-weight:600;opacity:.95;margin-top:2px}
+
+  /* ---------- TIMELINE ---------- */
+  .tl{padding:8px 22px 22px}
+  .item{display:grid;grid-template-columns:54px 1fr;gap:12px;position:relative;padding:14px 0 14px 30px}
+  .item:not(:last-child)::before{content:"";position:absolute;left:8px;top:34px;bottom:-14px;width:2px;background:var(--border)}
+  .time{font-weight:800;font-size:14px;text-align:right;padding-top:3px;color:var(--ink)}
+  .time small{display:block;font-weight:600;font-size:10px;color:var(--sub)}
+  .dot{position:absolute;left:2px;top:19px;width:14px;height:14px;border-radius:50%;background:var(--blue);border:2px solid var(--canvas);box-shadow:0 0 0 2px var(--blue);font-size:0;z-index:1}
+  .day-2 .dot{background:var(--pink);box-shadow:0 0 0 2px var(--pink)}
+  .day-3 .dot{background:var(--orange);box-shadow:0 0 0 2px var(--orange)}
+  .card{background:var(--soft);border:1px solid var(--border);border-radius:12px;padding:12px 14px}
+  .card.hl{background:var(--blue-soft);border-color:#BFDFF7}
+  .day-2 .card.hl{background:var(--pink-soft);border-color:#F3CFE0}
+  .day-3 .card.hl{background:var(--orange-soft);border-color:#F3D7BC}
+  .card .t{font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .card .d{font-size:13px;color:var(--sub);margin-top:5px}
+  .card .d a{color:var(--blue);text-decoration:none;font-weight:600}
+  .card .d a:hover{text-decoration:underline}
+  .badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--surface);color:var(--sub)}
+  .badge.fly{background:var(--blue-soft);color:var(--blue)}
+  .badge.warn{background:var(--orange-soft);color:var(--orange)}
+  .badge.food{background:var(--green-soft);color:var(--green)}
+  .icon{font-size:16px}
+
+  .flight-box{margin-top:8px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .flight-box div{background:rgba(255,255,255,.7);border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-size:12px}
+  .flight-box b{display:block;color:var(--sub);font-size:10px;font-weight:700;letter-spacing:.05em}
+
+  /* ---------- FOOTER NOTE ---------- */
+  .note{margin-top:24px;background:var(--canvas);border:1px solid var(--border);border-left:4px solid var(--blue);border-radius:12px;padding:16px 18px}
+  .note h3{font-size:14px;font-weight:800;margin-bottom:8px}
+  .note ul{list-style:none;font-size:13px;color:var(--sub)}
+  .note li{padding:3px 0;padding-left:20px;position:relative}
+  .note li::before{content:"•";position:absolute;left:6px;color:var(--blue);font-weight:800}
+  .warnnote{border-left-color:var(--orange)}
+  .warnnote li::before{color:var(--orange)}
+
+  @media(max-width:520px){
+    .item{grid-template-columns:46px 1fr;gap:9px;padding-left:26px}
+    .dot{left:1px}
+    .item:not(:last-child)::before{left:7px}
+    .flight-box{grid-template-columns:1fr}
+    .hero h1{font-size:24px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <span class="plane">✈️</span>
+    <h1>東京旅行 2026</h1>
+    <div class="dates">2026.08.16 (日) 〜 08.18 (火) ・ 2泊3日</div>
+    <div class="chips">
+      <span class="chip">👨‍👩‍👧‍👦 家族5名＋ご両親2名</span>
+      <span class="chip">✈️ 岡山 ⇄ 羽田 (ANA)</span>
+      <span class="chip">🏨 相鉄グランドフレッサ 高田馬場</span>
+    </div>
+  </div>
+
+  <div class="route">
+    <div class="node">岡山<small>OKJ</small></div>
+    <span class="arrow">✈</span>
+    <div class="node">羽田<small>HND T2</small></div>
+    <span class="arrow">🚝</span>
+    <div class="node">高田馬場<small>宿</small></div>
+    <span class="arrow">🚝</span>
+    <div class="node">羽田<small>HND T2</small></div>
+    <span class="arrow">✈</span>
+    <div class="node">岡山<small>OKJ</small></div>
+  </div>
+
+  <!-- DAY 1 -->
+  <div class="day day-1">
+    <div class="day-head">
+      <span class="big">🌅</span>
+      <div class="meta">
+        <span class="tag">DAY 1 ・ 8/16 (日)</span>
+        <h2>岡山 → 東京</h2>
+        <p>移動＆チェックインの日</p>
+      </div>
+    </div>
+    <div class="tl">
+      <div class="item"><div class="dot">🚗</div><div class="time">07:25<small>頃</small></div><div class="card"><div class="t"><span class="icon">🏠</span>山手（自宅）を出発</div><div class="d">岡山空港へ向けて出発（所要 約50分）</div></div></div>
+
+      <div class="item"><div class="dot">🅿️</div><div class="time">08:15<small>頃</small></div><div class="card"><div class="t"><span class="icon">🛄</span>岡山空港 着 → 搭乗手続き</div><div class="d">手荷物を預ける（出発の約60分前まで）／預入：大人・小児 各1個・はると(幼児)0個</div></div></div>
+
+      <div class="item"><div class="dot">🛂</div><div class="time">08:45<small>頃</small></div><div class="card"><div class="t"><span class="icon">🛂</span>保安検査を通過</div><div class="d">出発の20分前までに通過</div></div></div>
+
+      <div class="item"><div class="dot">✈️</div><div class="time">09:45</div><div class="card hl"><div class="t"><span class="icon">✈️</span>岡山 発 <span class="badge fly">NH654</span></div><div class="flight-box"><div><b>機材 / クラス</b>ANA WINGS ・ B737-800 ・ エコノミー</div><div><b>座席</b>28A / 28B / 28C / 28H ＋未指定1</div><div><b>予約番号</b>FH8R3F（発券済み）</div><div><b>所要</b>約1時間15分</div></div></div></div>
+
+      <div class="item"><div class="dot">🛬</div><div class="time">11:00</div><div class="card"><div class="t"><span class="icon">🛬</span>羽田空港 着 ・ 第2ターミナル</div><div class="d">🧳 ターンテーブルで手荷物を受け取る</div></div></div>
+
+      <div class="item"><div class="dot">🚝</div><div class="time">11:30<small>頃</small></div><div class="card"><div class="t"><span class="icon">🚝</span>羽田 → ホテルへ移動</div><div class="d">東京モノレール（羽田空港第2ビル）→ 浜松町 → JR山手線 → 高田馬場（約50分）</div></div></div>
+
+      <div class="item"><div class="dot">🧳</div><div class="time">12:30<small>頃</small></div><div class="card"><div class="t"><span class="icon">🧳</span>高田馬場 着 → 荷物を預ける</div><div class="d">チェックイン前にフロントで荷物預かり</div></div></div>
+
+      <div class="item"><div class="dot">🍜</div><div class="time">13:00<small>〜16:30</small></div><div class="card"><div class="t"><span class="icon">🚶</span>自由行動 <span class="badge">ランチ・お散歩</span></div><div class="d">市内観光やランチなど</div></div></div>
+
+      <div class="item"><div class="dot">🏨</div><div class="time">17:00</div><div class="card hl"><div class="t"><span class="icon">🏨</span>チェックイン</div><div class="d">相鉄グランドフレッサ 高田馬場（駅 徒歩1分／TEL 03-5291-8203）<br><a href="https://travel.rakuten.co.jp/HOTEL/183846/183846.html">宿泊施設ページ</a> ・ <a href="https://www.google.com/maps/search/?api=1&query=35.712548,139.70498">地図</a></div></div></div>
+
+      <div class="item"><div class="dot">🍽️</div><div class="time">18:30</div><div class="card"><div class="t"><span class="icon">🍽️</span>夕食 <span class="badge food">予約済み</span></div><div class="d">ホテル1階レストラン（TEL 03-5291-0980）</div></div></div>
+
+      <div class="item"><div class="dot">🛏️</div><div class="time">就寝</div><div class="card"><div class="t"><span class="icon">🌙</span>おやすみなさい</div></div></div>
+    </div>
+  </div>
+
+  <!-- DAY 2 -->
+  <div class="day day-2">
+    <div class="day-head">
+      <span class="big">🗼</span>
+      <div class="meta">
+        <span class="tag">DAY 2 ・ 8/17 (月)</span>
+        <h2>東京 満喫</h2>
+        <p>食事＆クリニック</p>
+      </div>
+    </div>
+    <div class="tl">
+      <div class="item"><div class="dot">☀️</div><div class="time">07:00<small>〜09:00</small></div><div class="card"><div class="t"><span class="icon">🥐</span>朝食 <span class="badge food">ホテル</span></div><div class="d">大人○・子供○・幼児×</div></div></div>
+
+      <div class="item"><div class="dot">🚶</div><div class="time">午前</div><div class="card"><div class="t"><span class="icon">🚶</span>自由行動</div></div></div>
+
+      <div class="item"><div class="dot">🍽️</div><div class="time">11:30</div><div class="card hl"><div class="t"><span class="icon">🍽️</span>いよさんと食事 <span class="badge warn">日付要確認</span></div></div></div>
+
+      <div class="item"><div class="dot">💄</div><div class="time">15:00</div><div class="card hl"><div class="t"><span class="icon">💄</span>ピオーネビューティークリニック（妻） <span class="badge warn">日付要確認</span></div><div class="d">〒160-0023 新宿区西新宿7-10-1 オーガード新宿6F／TEL 03-6279-1502<br>新宿駅 西口 徒歩5分 ・ <a href="https://pione-beautyclinic.com/">公式サイト</a></div></div></div>
+
+      <div class="item"><div class="dot">🍽️</div><div class="time">19:30</div><div class="card"><div class="t"><span class="icon">🍽️</span>夕食 <span class="badge food">予約済み</span></div><div class="d">ホテルレストラン（TEL 03-5291-0980）</div></div></div>
+
+      <div class="item"><div class="dot">🛏️</div><div class="time">宿泊</div><div class="card"><div class="t"><span class="icon">🏨</span>相鉄グランドフレッサ 高田馬場</div></div></div>
+    </div>
+  </div>
+
+  <!-- DAY 3 -->
+  <div class="day day-3">
+    <div class="day-head">
+      <span class="big">🧳</span>
+      <div class="meta">
+        <span class="tag">DAY 3 ・ 8/18 (火)</span>
+        <h2>東京 → 岡山</h2>
+        <p>チェックアウト＆帰路</p>
+      </div>
+    </div>
+    <div class="tl">
+      <div class="item"><div class="dot">☀️</div><div class="time">07:00<small>〜09:00</small></div><div class="card"><div class="t"><span class="icon">🥐</span>朝食 <span class="badge food">ホテル</span></div></div></div>
+
+      <div class="item"><div class="dot">🧳</div><div class="time">10:30<small>頃</small></div><div class="card"><div class="t"><span class="icon">🧳</span>荷造り・チェックアウト準備</div></div></div>
+
+      <div class="item"><div class="dot">🏨</div><div class="time">11:00</div><div class="card"><div class="t"><span class="icon">🏨</span>チェックアウト</div><div class="d">荷物はフロント預かり可</div></div></div>
+
+      <div class="item"><div class="dot">🛍️</div><div class="time">午前<small>〜午後</small></div><div class="card"><div class="t"><span class="icon">🛍️</span>自由行動 <span class="badge">お土産など</span></div></div></div>
+
+      <div class="item"><div class="dot">🚝</div><div class="time">15:30<small>頃</small></div><div class="card"><div class="t"><span class="icon">🚝</span>ホテル → 羽田へ移動</div><div class="d">高田馬場 → JR山手線 → 浜松町 → 東京モノレール → 羽田空港第2ビル（約50分）</div></div></div>
+
+      <div class="item"><div class="dot">🅿️</div><div class="time">16:30<small>頃</small></div><div class="card"><div class="t"><span class="icon">🛄</span>羽田空港 着 → 搭乗手続き</div><div class="d">第2ターミナル／手荷物を預ける（出発の約60分前まで）</div></div></div>
+
+      <div class="item"><div class="dot">🛂</div><div class="time">17:10<small>頃</small></div><div class="card"><div class="t"><span class="icon">🛂</span>保安検査を通過</div></div></div>
+
+      <div class="item"><div class="dot">✈️</div><div class="time">17:55</div><div class="card hl"><div class="t"><span class="icon">✈️</span>羽田 発 <span class="badge fly">NH657</span> <span class="badge warn">変更後・旧18:00</span></div><div class="flight-box"><div><b>機材 / クラス</b>ANA WINGS ・ B737-800 ・ エコノミー</div><div><b>座席</b>28A / 28B / 28C / 28H ＋未指定1</div><div><b>出発</b>羽田 第2ターミナル</div><div><b>所要</b>約1時間15分</div></div></div></div>
+
+      <div class="item"><div class="dot">🛬</div><div class="time">19:10</div><div class="card"><div class="t"><span class="icon">🛬</span>岡山空港 着 <span class="badge warn">変更後・旧19:15</span></div><div class="d">🧳 手荷物を受け取る</div></div></div>
+
+      <div class="item"><div class="dot">🚗</div><div class="time">19:30<small>頃</small></div><div class="card"><div class="t"><span class="icon">🚗</span>岡山空港 発 → 山手（自宅）へ</div><div class="d">高速道路など経由（所要 約50分）</div></div></div>
+
+      <div class="item"><div class="dot">🏡</div><div class="time">20:20<small>頃</small></div><div class="card hl"><div class="t"><span class="icon">🏡</span>山手（自宅）着</div><div class="d">おつかれさまでした！</div></div></div>
+    </div>
+  </div>
+
+  <!-- NOTES -->
+  <div class="note">
+    <h3>🧳 フライト共通メモ</h3>
+    <ul>
+      <li>手荷物：大人・小児は 預入1個＋機内持込1個/人／はると(幼児)は0個</li>
+      <li>積算マイル：1人あたり 356マイル</li>
+      <li>搭乗者：SHINSUKE ／ MACHIE ／ TAISEI ／ YAMATO ／ はると(幼児・膝上)</li>
+      <li>各便のeチケット控えは「フライト詳細」DBの各ページ内に添付（行き＝NH654／帰り＝NH657）</li>
+    </ul>
+  </div>
+
+  <div class="note warnnote">
+    <h3>⚠️ 確認事項（目安の時刻あり）</h3>
+    <ul>
+      <li>山手（自宅）⇄ 岡山空港は片道 約50分を想定</li>
+      <li>「いよさんと食事」「クリニック」は 8/17 で確定か要確認</li>
+    </ul>
+  </div>
+
+</div>
+</body>
+</html>
